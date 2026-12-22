@@ -3,6 +3,8 @@ services:
     image: ghcr.io/documentdb/documentdb/documentdb-local:latest
     ports:
       - "127.0.0.1:10260:10260"
+    volumes:
+      - documentdb-data:/data
     environment:
       - USERNAME=admin
       - PASSWORD=documentdb
@@ -13,3 +15,6 @@ services:
       timeout: 5s
       retries: 30
       start_period: 60s
+
+volumes:
+  documentdb-data:
